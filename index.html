@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi App Personalizada</title>
+    <style>
+        /* Centrar todo en la pantalla */
+        body { 
+            font-family: sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            background-color: #fdfdfd; 
+        }
+
+        h1 { color: #555; margin-bottom: 30px; }
+
+        /* Contenedor de botones con mucha separación */
+        .botones { 
+            display: flex; 
+            gap: 60px; /* Aquí ajusté la separación */
+        }
+
+        /* Diseño de los botones pequeños */
+        button { 
+            padding: 8px 18px; /* Tamaño pequeño */
+            font-size: 14px;   /* Letra pequeña */
+            font-weight: bold; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 10px; 
+            transition: 0.2s; 
+        }
+
+        /* TUS COLORES PERSONALIZADOS */
+        #btnSi { 
+            background-color: #e9f0f7; 
+            color: #78b4dc; 
+        }
+
+        #btnNo { 
+            background-color: #8a0232; 
+            color: #fdcde9; 
+        }
+
+        /* Animación de sacudida */
+        @keyframes sacudir {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+        .animar-sacudida { animation: sacudir 0.15s ease-in-out; }
+
+        #imagenFinal { 
+            display: none; 
+            width: 80%; 
+            max-width: 300px; 
+            border-radius: 15px; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedorPrincipal">
+        <h1>¿me quieres?</h1>
+        <div class="botones">
+            <button id="btnSi" onclick="accionSi()">SÍ</button>
+            <button id="btnNo..." onclick="accionNo()">NO</button>
+        </div>
+    </div>
+
+    <img id="imagenFinal" src="https://share.google/ncLyXeKRgQ3MWgASv" alt="YIPPIEEE">
+
+    <script>
+        function accionNo() {
+            const btnNo = document.getElementById('btnNo');
+            btnNo.classList.add('animar-sacudida');
+            
+            // Sonido electrónico rápido
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.stop(audioCtx.currentTime + 0.1);
+
+            // Quitar clase para poder repetir la animación
+            setTimeout(() => btnNo.classList.remove('animar-sacudida'), 200);
+        }
+
+        function accionSi() {
+            document.getElementById('contenedorPrincipal').style.display = 'none';
+            document.getElementById('imagenFinal').style.display = 'block';
+            setTimeout(() => { 
+                alert("¡Completado!"); 
+            }, 500);
+        }
+    </script>
+</body>
+</html>
